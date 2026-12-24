@@ -1,0 +1,10 @@
+{
+  "name": "shinobi-chronicles-forum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-runtime.mjs",
+    "test": "node --test tools/transport.test.mjs",
+    "preview": "node tools/preview.mjs"
+  }
+}
