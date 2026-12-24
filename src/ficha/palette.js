@@ -1,0 +1,10 @@
+export function normalizeHex(value){let hex=String(value||'').trim().replace(/^#/,'');if(/^[\da-f]{3}$/i.test(hex))hex=hex.split('').map(c=>c+c).join('');return /^[\da-f]{6}$/i.test(hex)?'#'+hex.toUpperCase():'';}
+const channels=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+const blend=(hex,target,amount)=>'#'+channels(hex).map((n,i)=>Math.round(n*(1-amount)+target[i]*amount).toString(16).padStart(2,'0')).join('');
+export function customPalette(value){let hex=normalizeHex(value);if(!hex)return null;let rgb=channels(hex).map(n=>{let c=n/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}),lum=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;return {accent:hex,deep:blend(hex,[0,0,0],.52),soft:blend(hex,[255,255,255],.93),bg:blend(hex,[255,255,255],.97),line:blend(hex,[255,255,255],.82),ink:blend(hex,[20,30,28],.82),muted:blend(hex,[120,130,125],.8),'accent-text':lum>.179?'#15231D':'#FFFFFF'};}
+export function customDarkPalette(value){
+  const hex=normalizeHex(value);if(!hex)return null;
+  // Keep the chosen hue in the surfaces and highlights, including very dark or pale choices.
+  return {bg:blend(hex,[12,16,19],.94),surface:blend(hex,[22,27,31],.9),raised:blend(hex,[30,36,41],.86),soft:blend(hex,[37,44,49],.8),line:blend(hex,[72,81,88],.72),accent:blend(hex,[255,255,255],.65),button:blend(hex,[20,26,31],.7),text:blend(hex,[245,247,250],.95),muted:blend(hex,[207,214,222],.88),'on-button':'#F5F7FA'};
+}
+export function applyPalette(value){let palette=customPalette(value);for(let k of ['accent','deep','soft','bg','line','ink','muted','accent-text']){if(palette)document.body.style.setProperty('--'+k,palette[k]);else document.body.style.removeProperty('--'+k);}const dark=customDarkPalette(value);for(const k of ['bg','surface','raised','soft','line','accent','button','text','muted','on-button']){if(dark)document.body.style.setProperty('--sc-dark-'+k,dark[k]);else document.body.style.removeProperty('--sc-dark-'+k);}document.body.classList.toggle('custom-palette',!!palette);}
