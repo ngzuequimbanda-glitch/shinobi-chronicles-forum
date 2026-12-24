@@ -21,6 +21,12 @@ replaceBetween('async function Ha(', 'function _a(', `async function Ha(raw){
  return '[b]Ficha de '+sheet.name.replace(/[\\[\\]]/g,'').slice(0,200)+'[/b]\\nFicha completa disponível no painel interativo. Alterações dependem da equipe.\\n\\n[code]SC_FICHA_V1:'+reference+'[/code]';
 }`);
 replaceOnce('return i.length>24e3?W("update",i):i}', 'return W("update",i)}');
+// O editor de rascunhos tem uma segunda cópia do transporte no pacote legado.
+replaceBetween('async function prepareForumSheet(raw) {', 'async function readForumSheet(input) {', `async function prepareForumSheet(raw) {
+ const s=cleanSheet(raw),packed=await compressRecord(s),reference=await storeForumRecord('sheet',packed);
+ return '[b]Ficha de '+s.name.replace(/[\\[\\]]/g,'').slice(0,200)+'[/b]\\nFicha completa disponível no painel interativo. Alterações dependem da equipe.\\n\\n[code]SC_FICHA_V1:'+reference+'[/code]';
+}
+  `);
 replaceOnce('packed.startsWith("H4sI")?packed:await packForumUpdate(r)', 'packed.startsWith("R2")?packed:await packForumUpdate(r)');
 
 // Um pedido grande recebe resumo curto; o painel mantém a comparação integral.

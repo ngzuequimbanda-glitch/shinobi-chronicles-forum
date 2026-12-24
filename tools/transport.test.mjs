@@ -46,6 +46,13 @@ test('falha ao guardar ou ler registro impede preparar uma postagem incompleta',
  const message=await c.api.prepareForumSheet(fresh());const key=[...c.records.keys()][0];c.records.set(key,'conteúdo incompleto');
  await assert.rejects(c.api.readForumSheet(message));
 });
+test('o editor de rascunhos também prepara referência curta em vez de repetir a ficha',async()=>{
+ const start=runtime.indexOf('async function prepareForumSheet(raw) {'),end=runtime.indexOf('async function readForumSheet(input) {',start),c=codec();
+ const prepare=vm.runInNewContext(runtime.slice(start,end)+';prepareForumSheet',{
+  cleanSheet:c.api.cleanSheet,compressRecord:async()=> 'pacote completo',storeForumRecord:async()=> 'R2'+'a'.repeat(64)
+ });
+ for(const sheet of [fresh(),largeSheet()]){const message=await prepare(sheet);assert.match(message,/SC_FICHA_V1:R2[a-f0-9]{64}/);assert.ok(message.length<1200)}
+});
 test('consultas repetidas são deduplicadas; conferência de edição fica fresca; 429 pausa fila',async()=>{
  const start=runtime.indexOf('const scReadTasks='),end=runtime.indexOf('async function scOfficialSheetSource(',start);
  let calls=[];let limited=false;
