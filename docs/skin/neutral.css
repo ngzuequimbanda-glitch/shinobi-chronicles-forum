@@ -40,3 +40,13 @@ dialog{border:1px solid #4a4337;border-radius:12px;padding:30px;background:#1b1c
 @media(min-width:1600px){.welcome{min-height:365px;padding:40px}.welcome h2{font-size:45px}}
 @media(max-width:1250px){.welcome{padding:27px;min-height:330px}.welcome h2{font-size:34px}.village-card{padding:18px 13px;min-height:180px}.village-card strong{font-size:13px}.welcome p{max-width:290px}}
 @media(max-width:700px){.welcome{padding:26px 21px;min-height:345px}.welcome h2{font-size:34px;margin:20px 0 16px}.welcome p{max-width:245px;color:#e4e0db;font-size:10px}.hero-landscape{object-position:70% 50%}.welcome::before{background:linear-gradient(90deg,#11151de8,#131722a8 50%,#14172130),linear-gradient(0deg,#14151bc9,transparent 80%)}.welcome .tag{font-size:6px}.welcome .text-link{font-size:8px}.village-card{min-height:174px;padding:15px 10px}.village-card strong{font-size:10px;margin:7px 0 15px}.village-card small{font-size:5px}.village-card>span:last-child{font-size:6px}.village-card>span:last-child svg{width:10px}.village-landscape{object-position:65% 40%}}
+
+/* Banner fornecido pelo proprietário: preservar a composição e o título da arte. */
+.welcome{padding:0;min-height:0;background:var(--surface)}
+.welcome::before{display:none}
+.hero-landscape{position:static;width:100%;height:auto;object-fit:contain;display:block;z-index:auto}
+.welcome>.tag,.welcome>h2,.welcome>p{display:none}
+.welcome-actions{padding:17px 24px;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.welcome .text-link{color:var(--muted);text-shadow:none}
+.home-grid{margin-top:28px}.main-column>.forum-section:first-child{margin-top:0}
+@media(max-width:700px){.welcome{padding:0;min-height:0}.welcome-actions{padding:13px;gap:10px;flex-wrap:wrap}.welcome-actions .button{padding:10px 12px;font-size:9px}.welcome .text-link{font-size:8px}.home-grid{margin-top:24px}}

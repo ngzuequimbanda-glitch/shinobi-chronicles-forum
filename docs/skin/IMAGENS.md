@@ -8,3 +8,5 @@ As artes finais serão enviadas pelo proprietário. Não gerar novas imagens.
 - PNG ou WebP, sem títulos nem botões desenhados.
 
 As imagens provisórias de Kiri e Suna são as que já existem no fórum.
+
+Banner principal recebido: https://i.imgur.com/12zuUcL.jpeg. Aplicado sem alterar a arte; exibição inteira e responsiva.
