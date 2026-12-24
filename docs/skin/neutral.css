@@ -50,3 +50,8 @@ dialog{border:1px solid #4a4337;border-radius:12px;padding:30px;background:#1b1c
 .welcome .text-link{color:var(--muted);text-shadow:none}
 .home-grid{margin-top:28px}.main-column>.forum-section:first-child{margin-top:0}
 @media(max-width:700px){.welcome{padding:0;min-height:0}.welcome-actions{padding:13px;gap:10px;flex-wrap:wrap}.welcome-actions .button{padding:10px 12px;font-size:9px}.welcome .text-link{font-size:8px}.home-grid{margin-top:24px}}
+.village-card{min-height:0;padding:0;justify-content:flex-start;background:var(--surface)}
+.village-landscape{position:static;aspect-ratio:4/3;width:100%;height:auto;object-fit:contain;z-index:auto}
+.village-card::after{display:none}.village-card>small,.village-card>strong{display:none}
+.village-card>span:last-child{padding:12px 14px;font-size:9px;border-top:1px solid var(--line)}
+@media(max-width:700px){.village-grid{grid-template-columns:1fr}.village-card{padding:0;min-height:0}.village-card>span:last-child{font-size:10px;padding:12px 14px}.village-card>span:last-child svg{width:15px}}

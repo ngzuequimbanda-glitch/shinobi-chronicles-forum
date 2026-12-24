@@ -10,3 +10,8 @@ As artes finais serão enviadas pelo proprietário. Não gerar novas imagens.
 As imagens provisórias de Kiri e Suna são as que já existem no fórum.
 
 Banner principal recebido: https://i.imgur.com/12zuUcL.jpeg. Aplicado sem alterar a arte; exibição inteira e responsiva.
+
+Artes finais das vilas enviadas pelo proprietário:
+- Suna: https://i.imgur.com/TQzsfYO.jpeg
+- Kiri: https://i.imgur.com/MJXjKrJ.jpeg
+- Konoha: https://i.imgur.com/1yWbOvn.jpeg
