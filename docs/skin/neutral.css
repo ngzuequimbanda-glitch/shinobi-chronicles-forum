@@ -55,3 +55,14 @@ dialog{border:1px solid #4a4337;border-radius:12px;padding:30px;background:#1b1c
 .village-card::after{display:none}.village-card>small,.village-card>strong{display:none}
 .village-card>span:last-child{padding:12px 14px;font-size:9px;border-top:1px solid var(--line)}
 @media(max-width:700px){.village-grid{grid-template-columns:1fr}.village-card{padding:0;min-height:0}.village-card>span:last-child{font-size:10px;padding:12px 14px}.village-card>span:last-child svg{width:15px}}
+
+/* Personagem em PNG integrado à seção de regras, sem bloquear os links. */
+.rules-showcase{position:relative;isolation:isolate;margin-top:42px!important;min-height:420px;padding-top:22px}
+.rules-showcase .forum-list{width:calc(100% - 230px);position:relative;z-index:2}
+.rules-showcase .section-heading{position:relative;z-index:2;padding-right:230px}
+.rules-showcase .section-heading>span{display:none}
+.rules-character{position:absolute;right:-45px;bottom:-15px;width:320px;height:460px;object-fit:contain;object-position:center bottom;z-index:1;pointer-events:none;user-select:none;filter:drop-shadow(0 12px 18px #0005)}
+.rules-showcase .forum-row{padding:19px 16px;min-height:100px}.rules-showcase .row-meta{display:none}
+@media(max-width:1250px){.rules-showcase .forum-list{width:calc(100% - 170px)}.rules-showcase .section-heading{padding-right:170px}.rules-character{width:260px;height:400px;right:-50px}.rules-showcase .row-copy small{font-size:9px}}
+@media(max-width:1000px){.rules-showcase .forum-list{width:calc(100% - 195px)}.rules-character{right:-25px;width:280px;height:420px}}
+@media(max-width:700px){.rules-showcase{min-height:0;padding-top:180px;margin-top:20px!important}.rules-character{top:-5px;bottom:auto;right:-5px;width:180px;height:260px;z-index:-1}.rules-showcase .section-heading{padding-right:120px;min-height:40px;align-items:flex-end}.rules-showcase .forum-list{width:100%;background:var(--surface)}.rules-showcase .forum-row{min-height:86px;padding:17px 14px}}
