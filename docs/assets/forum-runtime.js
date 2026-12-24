@@ -1305,14 +1305,9 @@ function scBagLink(label,href){let a=document.createElement("a");return a.classN
     return writeBBCodeV2(cleanSheet(s));
   }
   async function prepareForumSheet(raw) {
-    const s = cleanSheet(raw), code = forumCode(s);
-    if (forumStorageBytes(code) <= FORUM_SAFE_BYTES) return code;
-    const packed = await compressRecord(s);
-    const summary = "[b]Ficha de " + s.name.replace(/[\[\]]/g, "").slice(0, 200) + "[/b]\nFicha completa dispon\xEDvel no painel interativo. Para alterar, use o criador ou a an\xE1lise da equipe.\n\n[code]SC_FICHA_V1:";
-    const inline = summary + packed + "[/code]";
-    if (forumStorageBytes(inline) <= FORUM_SAFE_BYTES) return inline;
-    return summary + await storeForumRecord("sheet", packed) + "[/code]";
-  }
+ const s=cleanSheet(raw),packed=await compressRecord(s),reference=await storeForumRecord('sheet',packed);
+ return '[b]Ficha de '+s.name.replace(/[\[\]]/g,'').slice(0,200)+'[/b]\nFicha completa disponível no painel interativo. Alterações dependem da equipe.\n\n[code]SC_FICHA_V1:'+reference+'[/code]';
+}
   async function readForumSheet(input) {
     const text = typeof input === "string" ? input : input?.textContent || "";
     if (text.includes("SC_FICHA_V2")) return cleanSheet(readBBCodeV2(input));
