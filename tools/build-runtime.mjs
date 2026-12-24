@@ -80,6 +80,7 @@ replaceBetween('async function scSheetIndex(){', '/* SC_POST_IDENTITY_START */',
 replaceOnce('scSheetIndex().then(scMountPostIdentities).catch(()=>{});', "if(document.querySelector('.post .sc-post-identity'))scSheetIndex().then(scMountPostIdentities).catch(()=>{});");
 
 source = '/* Shinobi Chronicles · migração estática v1 · origem e aprovações preservadas */\n' + source;
+source += '\n' + await fs.readFile(path.join(root,'src/post-transport.js'),'utf8');
 await fs.mkdir(path.join(root, 'docs/assets'), {recursive:true});
 await fs.writeFile(path.join(root, 'docs/assets/forum-runtime.js'), source);
 await fs.copyFile(path.join(root, 'src/account-switcher.original.js'), path.join(root,'docs/assets/account-switcher.js'));
