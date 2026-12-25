@@ -14,3 +14,5 @@ document.querySelectorAll('[data-view]').forEach(button=>{
 });
 window.addEventListener('hashchange',()=>{showView(location.hash.slice(1));if(location.hash==='#locais')showView('inicio')});
 showView(location.hash.slice(1)||'inicio');
+
+const villageTabs=[...document.querySelectorAll('.world-village-tabs [role=tab]')];function selectVillage(index){villageTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=i!==index})}villageTabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectVillage(i));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let next=event.key==='Home'?0:event.key==='End'?2:(i+(event.key==='ArrowRight'?1:2))%3;selectVillage(next);villageTabs[next].focus()})});
