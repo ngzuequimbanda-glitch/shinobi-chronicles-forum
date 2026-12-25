@@ -54,6 +54,14 @@
     }
   }
   function decoratePosts() {
+    document.querySelectorAll('#sc-modern-app .posting a').forEach(function (a) {
+      if (a.dataset.modernAction) return;
+      var img = a.querySelector('img');
+      if (!img) return;
+      a.dataset.modernAction = '1';
+      var label = /mode=newtopic/.test(a.href) ? 'Novo tópico' : /mode=reply/.test(a.href) ? 'Responder' : (img.alt || img.title);
+      if (label) a.appendChild(element('span', 'modern-action-text', label));
+    });
     document.querySelectorAll('#sc-modern-app .sc-post-actions a').forEach(function (a) {
       if (a.dataset.modernAction) return;
       a.dataset.modernAction = '1';
@@ -121,7 +129,7 @@
     var font = element('link'); font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap'; document.head.appendChild(font);
     var css = element('link'); css.id = 'sc-modern-styles'; css.rel = 'stylesheet';
-    css.href = base + 'skin/modern-live.css?v=3';
+    css.href = base + 'skin/modern-live.css?v=4';
     css.onload = function () {
       isolateLegacy();
       document.documentElement.classList.add('sc-modern');
