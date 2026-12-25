@@ -20,12 +20,13 @@
   // Keep the original sheets in the DOM, disabled and recoverable on reload.
   // Never disable styles authored inside a player's post or an editor.
   function retireLegacy(style) {
-    if (!style || style.tagName !== 'STYLE' || style.closest('.entry-content,.signature,.sceditor-container,#sc-modern-app')) return;
+    if (!style || style.tagName !== 'STYLE' || style.closest('.entry-content,.signature,.sceditor-container')) return;
     if (/^sc-modern/.test(style.id)) return;
     if (/^(sc-post-editor-size|sc-collectible-frames-css|sc-post-avatar-frame|sc-player-status-style|sc-state-icons-style)$/.test(style.id)) return;
     var text = style.textContent;
     if (/sc-root|sc-global-header|sc-community|data-sc-theme|data-sc-mode|sc-topic-cards|sc-clan-villages|sc-post-identity|sc-post-chakra/.test(text) || /^(sc-dark|sc-skin-finishing|sc-profile-palette|sc-table-palette)/.test(style.id)) {
       style.dataset.scModernArchived = 'true';
+      style.media = 'not all';
       if (style.sheet) style.sheet.disabled = true;
     }
   }
@@ -129,11 +130,12 @@
     var font = element('link'); font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap'; document.head.appendChild(font);
     var css = element('link'); css.id = 'sc-modern-styles'; css.rel = 'stylesheet';
-    css.href = base + 'skin/modern-live.css?v=4';
+    css.href = base + 'skin/modern-live.css?v=5';
     css.onload = function () {
       isolateLegacy();
       document.documentElement.classList.add('sc-modern');
       document.documentElement.classList.toggle('sc-modern-home', home);
+      document.documentElement.classList.remove('sc-modern-pending');
       decoratePosts();
     };
     document.head.appendChild(css);
@@ -141,7 +143,12 @@
   function boot() {
     if (document.getElementById('sc-modern-toggle')) return;
     var picker = document.getElementById('sc-skin-picker');
-    if (!picker) return;
+    if (!picker) {
+      picker = element('section'); picker.id = 'sc-skin-picker'; picker.hidden = true;
+      picker.setAttribute('aria-label', 'Escolher aparência');
+      picker.appendChild(element('strong', '', 'APARÊNCIA DO FÓRUM'));
+      document.body.appendChild(picker);
+    }
     var button = element('button', '', enabled ? 'Restaurar visual anterior' : 'Skin moderna · teste pessoal');
     button.id = 'sc-modern-toggle'; button.type = 'button';
     button.setAttribute('aria-pressed', String(enabled));
