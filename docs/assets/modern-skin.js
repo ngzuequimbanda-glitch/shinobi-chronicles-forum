@@ -55,6 +55,43 @@
     }
   }
   function decoratePosts() {
+    document.querySelectorAll('#sc-modern-app .post').forEach(function (post) {
+      if (post.dataset.modernReading) return;
+      var author = post.querySelector('.postbody .user');
+      var entry = post.querySelector('.post-entry');
+      var head = post.querySelector('.posthead');
+      if (!author || !entry || !head) return;
+      post.dataset.modernReading = '1';
+      var ident = author.querySelector('.user-ident');
+      var avatar = author.querySelector('.user-basic-info');
+      var name = author.querySelector('.username');
+      if (ident && avatar && name) ident.insertBefore(avatar, name);
+      var rank = head.querySelector('.sc-post-rank');
+      var village = head.querySelector('.sc-post-village');
+      if (ident && rank) ident.appendChild(rank);
+      if (ident && village) ident.appendChild(village);
+      head.classList.add('modern-message-header');
+      entry.prepend(head);
+      var content = entry.querySelector('.entry-content');
+      if (content) {
+        content.querySelectorAll('div[style]').forEach(function (div) {
+          if (/width\s*:\s*550px/i.test(div.getAttribute('style'))) div.classList.add('modern-legacy-reading');
+        });
+        // Ignore only the blank spacer breaks before the first written content.
+        var walk = document.createTreeWalker(content, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        var current, spacers = [];
+        while ((current = walk.nextNode())) {
+          if (current.nodeType === 3 && current.textContent.trim()) break;
+          if (current.nodeType === 1 && /^(IMG|VIDEO|IFRAME|HR)$/.test(current.tagName)) break;
+          if (current.nodeType === 1 && current.tagName === 'BR') spacers.push(current);
+        }
+        spacers.forEach(function (br) { br.remove(); });
+      }
+      var footer = element('footer', 'modern-post-signature');
+      footer.appendChild(element('span', '', 'SHINOBI CHRONICLES'));
+      footer.appendChild(element('span', '', 'Escreva o seu caminho.'));
+      entry.appendChild(footer);
+    });
     document.querySelectorAll('#sc-modern-app .posting a').forEach(function (a) {
       if (a.dataset.modernAction) return;
       var img = a.querySelector('img');
@@ -130,7 +167,7 @@
     var font = element('link'); font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap'; document.head.appendChild(font);
     var css = element('link'); css.id = 'sc-modern-styles'; css.rel = 'stylesheet';
-    css.href = base + 'skin/modern-live.css?v=5';
+    css.href = base + 'skin/modern-live.css?v=6';
     css.onload = function () {
       isolateLegacy();
       document.documentElement.classList.add('sc-modern');
