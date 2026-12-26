@@ -171,13 +171,15 @@
     var font = element('link'); font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap'; document.head.appendChild(font);
     var css = element('link'); css.id = 'sc-modern-styles'; css.rel = 'stylesheet';
-    css.href = base + 'skin/modern-live.css?v=8';
+    css.href = base + 'skin/modern-live.css?v=9';
     css.onload = function () {
       isolateLegacy();
       document.documentElement.classList.add('sc-modern');
       document.documentElement.classList.toggle('sc-modern-home', home);
       document.documentElement.classList.remove('sc-modern-pending');
       decoratePosts();
+      var palettes = element('link'); palettes.rel = 'stylesheet'; palettes.href = base + 'skin/themes.css?v=1'; document.head.appendChild(palettes);
+      var themes = element('script'); themes.src = base + 'skin/themes.js?v=1'; document.head.appendChild(themes);
     };
     document.head.appendChild(css);
   }
