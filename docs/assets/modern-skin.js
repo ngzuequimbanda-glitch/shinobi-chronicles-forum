@@ -167,7 +167,7 @@
     var font = element('link'); font.rel = 'stylesheet';
     font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap'; document.head.appendChild(font);
     var css = element('link'); css.id = 'sc-modern-styles'; css.rel = 'stylesheet';
-    css.href = base + 'skin/modern-live.css?v=6';
+    css.href = base + 'skin/modern-live.css?v=7';
     css.onload = function () {
       isolateLegacy();
       document.documentElement.classList.add('sc-modern');
